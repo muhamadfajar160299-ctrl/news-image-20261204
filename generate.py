@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Render the news image for Friday 4 December 2026 (1024x1024 PNG).
 
-Draws a one-page newspaper front page with PIL: masthead, three lead
-stories, a by-the-numbers strip, a dotted world locator map, and a
-30-story index grouped by region. Every story was verified against
+Draws a one-page newspaper front page with PIL: masthead, six lead
+stories in two rows, a by-the-numbers strip, a dotted world locator map,
+and a 40-story index grouped by region. Every story was verified against
 reporting first published on 4 December 2026 (or dated as shown).
 Run: python3 generate.py  ->  writes entry.png next to this script.
 Deterministic: fixed text, fixed layout, no clock, no network.
@@ -140,9 +140,11 @@ PLACES = [
     ("Kyiv", 30.5, 50.4, "1"),
     ("Strait of Hormuz", 56.5, 26.6, "2"),
     ("Pyongyang", 125.8, 39.0, "3"),
+    ("Washington", -77.0, 38.9, "4"),
+    ("Seoul", 127.0, 37.5, "5"),
+    ("Silicon Valley", -122.0, 37.4, "6"),
     ("New Delhi", 77.2, 28.6, None),
     ("Rome", 12.5, 41.9, None),
-    ("Washington", -77.0, 38.9, None),
     ("Manila", 121.0, 14.6, None),
     ("Canberra", 149.1, -35.3, None),
     ("Nairobi", 36.8, -1.3, None),
@@ -165,6 +167,21 @@ LEADS = [
      "North Korea\u2019s leader returns by private train after his first state "
      "visit, telling Xi their ties have reached a \u201cnew higher stage\u201d.",
      "KCNA VIA REUTERS \u2022 4 DEC"),
+    ("4", "AMERICAS",
+     "SENATE PASSES EPSTEIN BILL",
+     "Senate votes unanimously to force out more Epstein files; the bill "
+     "now sits on Trump\u2019s desk, and it is unclear if he will sign.",
+     "US SENATE VIA CNN \u2022 2 DEC"),
+    ("5", "ASIA",
+     "YOON\u2019S TERM CUT TO 23 YEARS",
+     "South Korea\u2019s appeals court reduces the ex-president\u2019s jail "
+     "term in the North Korea drone case.",
+     "YONHAP VIA REUTERS \u2022 4 DEC"),
+    ("6", "AMERICAS",
+     "HUANG GRILLED ON CHINA CHIPS",
+     "Senators of both parties call Nvidia\u2019s chief a liar over AI chips "
+     "reaching China; the panel vows to keep digging.",
+     "US SENATE VIA REUTERS \u2022 3 DEC"),
 ]
 
 NUMBERS = [
@@ -172,63 +189,76 @@ NUMBERS = [
     ("150+", "commercial vessels attacked in the Middle East in 2026 \u2014 IMO"),
     ("6.00%", "India\u2019s repo rate after a surprise 50bp hike"),
     ("~90K", "US payrolls expected in today\u2019s November jobs report"),
-    ("5", "IRGC mine-strike claims in a week \u2014 no ship named in any"),
+    ("$52,358", "Bitcoin after a 9% plunge to its lowest in two years"),
 ]
 
 # (section, [(bold lead, rest), ...])
 SECTIONS = [
     ("EUROPE", [
-        ("Kyiv in mourning \u2014 ", "13 killed in Russian strikes on 2\u20133 Dec; flags at half-mast."),
-        ("Zelenskyy seeks interceptors \u2014 ", "presses allies for air defences as drones keep coming."),
-        ("Italy strike halts rail \u2014 ", "grassroots unions stop high-speed trains, ports, schools."),
-        ("France\u2019s borrowing costs fall \u2014 ", "to their lowest since September as markets steady."),
-        ("Paris hosts shadow-fleet talks \u2014 ", "France and Britain weigh more tanker boardings."),
+        ("Kyiv in mourning \u2014 ", "13 killed in strikes on 2\u20133 Dec; flags at half-mast."),
+        ("Zelenskyy seeks interceptors \u2014 ", "presses allies for air defences."),
+        ("Italy strike halts rail \u2014 ", "unions stop trains, ports, schools."),
+        ("France\u2019s borrowing costs fall \u2014 ", "lowest since September."),
+        ("Paris hosts shadow-fleet talks \u2014 ", "France, Britain weigh boardings."),
+        ("Britain bans smart glasses \u2014 ", "barred from parliament."),
+        ("Ukraine father home \u2014 ", "after 3 years captive."),
     ]),
     ("MIDDLE EAST", [
-        ("Tanker \u2018hits mine\u2019 in Hormuz \u2014 ", "CLAIM: Iran\u2019s Guards report a fire; no ship named."),
-        ("LNG carrier struck off Hormuz \u2014 ", "hit by an unknown projectile leaving the strait."),
-        ("150 ships attacked in 2026 \u2014 ", "UN cites the IMO\u2019s count for the Middle East."),
-        ("Netanyahu\u2019s clock ticks \u2014 ", "his premiership could end if a rival forms a government."),
-        ("Blockade row at sea \u2014 ", "Tehran objects to the US naval blockade; CENTCOM: routes clear."),
+        ("Tanker \u2018hits mine\u2019 in Hormuz \u2014 ", "CLAIM: no ship named."),
+        ("LNG carrier struck off Hormuz \u2014 ", "hit by a projectile."),
+        ("150 ships attacked in 2026 \u2014 ", "UN cites IMO count."),
+        ("Netanyahu\u2019s clock ticks \u2014 ", "premiership could end."),
+        ("Blockade row at sea \u2014 ", "Tehran objects to blockade."),
+        ("Hezbollah case sparks roadblocks \u2014 ", "Beirut roads blocked."),
     ]),
     ("ASIA\u2013PACIFIC", [
-        ("Kim home from China \u2014 ", "back by train after state visit."),
-        ("India hikes rates 50bp \u2014 ", "repo rate to 6.00%, a bigger rise than markets expected."),
+        ("Kim home from China \u2014 ", "back by train after visit."),
+        ("Yoon\u2019s term cut to 23 years \u2014 ", "court cuts jail term."),
+        ("India hikes rates 50bp \u2014 ", "repo rate to 6.00%."),
         ("Trump, Xi, Putin to meet \u2014 ", "Shenzhen summit reported."),
-        ("ASEAN summit opens in Manila \u2014 ", "Myanmar and the South China Sea on the agenda."),
+        ("ASEAN summit opens in Manila \u2014 ", "Myanmar on agenda."),
         ("Woolworths\u2019 discounts \u2018illusory\u2019 \u2014 ", "court rules."),
+        ("Odisha fake liquor kills 15 \u2014 ", "15 die in India."),
+        ("Adani\u2019s slum bid upheld \u2014 ", "court rejects challenge."),
     ]),
     ("AMERICAS", [
-        ("US jobs report due today \u2014 ", "~90,000 payrolls expected; last read before the Fed meets."),
-        ("Trump talks rates with Warsh \u2014 ", "president repeats his call for lower rates."),
-        ("Layoffs at a four-year high \u2014 ", "most US job cuts since 2022; 27% linked to AI."),
-        ("Democrats flip a House seat \u2014 ", "Johnson wins Minnesota\u2019s 1st District after a recount."),
-        ("Ronaldinho returns at 46 \u2014 ", "Brazilian star makes a professional comeback."),
-        ("Cartel founder dies at 80 \u2014 ", "Miguel \u00c1ngel F\u00e9lix Gallardo, of the Guadalajara cartel."),
+        ("Senate passes Epstein bill \u2014 ", "unanimous vote."),
+        ("Huang grilled on China chips \u2014 ", "Senate probe goes on."),
+        ("US jobs report due today \u2014 ", "~90,000 payrolls expected."),
+        ("Trump talks rates with Warsh \u2014 ", "wants lower rates."),
+        ("Layoffs at a four-year high \u2014 ", "most since 2022."),
+        ("Democrats flip a House seat \u2014 ", "Johnson wins Minnesota."),
+        ("Ronaldinho returns at 46 \u2014 ", "Brazilian star\u2019s comeback."),
+        ("Cartel founder dies at 80 \u2014 ", "F\u00e9lix Gallardo, 80."),
     ]),
     ("AFRICA", [
-        ("\u20ac433m for African broadband \u2014 ", "Vodafone wins EU funding for five countries."),
-        ("Ghana\u2019s banks hit by cyberattack \u2014 ", "mobile money disrupted for thousands."),
-        ("Kenya caps call rates \u2014 ", "court orders a Sh0.06 termination rate."),
-        ("Canary crossings at record high \u2014 ", "migrant arrivals reach a new peak."),
+        ("\u20ac433m for African broadband \u2014 ", "Vodafone wins funding."),
+        ("Ghana\u2019s banks hit by cyberattack \u2014 ", "mobile money down."),
+        ("Kenya caps call rates \u2014 ", "court sets Sh0.06 rate."),
+        ("Canary crossings at record high \u2014 ", "arrivals peak."),
+        ("Gambia\u2019s migrants hope for jobs \u2014 ", "eye next president."),
     ]),
     ("MARKETS & SPORT", [
-        ("Nasdaq futures fall \u2014 ", "WSJ report on OpenAI\u2019s finances rattles tech stocks."),
-        ("Silver jumps 3.4% \u2014 ", "to $46.24 in early Asian trading."),
-        ("Microsoft outage ends \u2014 ", "services restored after a failure hit 74 countries."),
-        ("England end Spain\u2019s run \u2014 ", "3\u20132 win ends a 43-match unbeaten streak."),
-        ("India win U-19 Asia Cup \u2014 ", "last-ball victory over Pakistan."),
+        ("Nasdaq futures fall \u2014 ", "OpenAI report rattles tech."),
+        ("Silver jumps 3.4% \u2014 ", "to $46.24 in Asian trading."),
+        ("Microsoft outage ends \u2014 ", "services restored."),
+        ("England end Spain\u2019s run \u2014 ", "3\u20132 win ends streak."),
+        ("India win U-19 Asia Cup \u2014 ", "last-ball win over Pakistan."),
+        ("Bitcoin sinks to a two-year low \u2014 ", "falls to $52,358."),
     ]),
 ]
+
+# Pixel offset for a numbered marker so it does not hide behind a
+# neighbouring marker (Pyongyang and Seoul are ~2px apart on this map).
+MARKER_OFFSETS = {"Pyongyang": (-12, -16)}
 
 LEGEND = [
     ("1", "Kyiv \u2014 day of mourning"),
     ("2", "Strait of Hormuz \u2014 mine claim"),
     ("3", "Pyongyang \u2014 Kim returns"),
-    ("\u2022", "New Delhi \u2014 rates up 50bp"),
-    ("\u2022", "Rome \u2014 general strike"),
-    ("\u2022", "Washington \u2014 jobs report due"),
-    ("\u2022", "Manila \u2014 ASEAN opens"),
+    ("4", "Washington \u2014 Epstein bill passes"),
+    ("5", "Seoul \u2014 Yoon\u2019s term cut"),
+    ("6", "Silicon Valley \u2014 Huang grilled"),
 ]
 
 
@@ -254,31 +284,54 @@ def build():
     y += 7
     date_f = font(SERIF_B, 21)
     left = "FRIDAY, 4 DECEMBER 2026"
-    right = "33 STORIES \u2022 6 CONTINENTS"
+    right = "46 STORIES \u2022 6 CONTINENTS"
     d.text((mx, y), left, font=date_f, fill=INK)
     rw = d.textlength(right, font=date_f)
     d.text((W - mx - rw, y), right, font=date_f, fill=RED)
     y += 32
     d.line([mx, y, W - mx, y], fill=INK, width=1)
 
-    # ---- three leads
+    # ---- six leads, two rows of three
     y0 = 184
     col_w = (W - 2 * mx - 28) // 3
+
+    def draw_lead(x, y, num, kicker, head, deck, src,
+                  head_size=17, deck_size=11, num_size=40, head_lead=20,
+                  deck_lead=13.5, top_gap=48):
+        d.text((x, y), num, font=font(SERIF_B, num_size), fill=RED)
+        d.text((x + 32, y + 5), kicker, font=font(SANS_B, 11), fill=RED)
+        hy = y + top_gap
+        hy = draw_wrapped(d, x, hy, head, font(SANS_B, head_size),
+                          col_w, leading=head_lead)
+        hy += 3
+        hy = draw_wrapped(d, x, hy, deck, font(SANS, deck_size),
+                          col_w, leading=deck_lead)
+        d.text((x, hy + 5), src, font=font(SANS_B, 9), fill=GREY)
+        return hy + 16
+
     lead_bottom = y0
-    for i, (num, kicker, head, deck, src) in enumerate(LEADS):
+    for i in range(3):
         x = mx + i * (col_w + 14)
         if i:
             d.line([x - 8, y0 - 6, x - 8, y0 + 128], fill=LIGHT, width=1)
-        d.text((x, y0), num, font=font(SERIF_B, 40), fill=RED)
-        d.text((x + 32, y0 + 5), kicker, font=font(SANS_B, 11), fill=RED)
-        hy = y0 + 48
-        hy = draw_wrapped(d, x, hy, head, font(SANS_B, 17),
-                          col_w, leading=20)
-        hy += 3
-        hy = draw_wrapped(d, x, hy, deck, font(SANS, 11),
-                          col_w, leading=13.5)
-        d.text((x, hy + 5), src, font=font(SANS_B, 9), fill=GREY)
-        lead_bottom = max(lead_bottom, hy + 16)
+        num, kicker, head, deck, src = LEADS[i]
+        lead_bottom = max(lead_bottom,
+                          draw_lead(x, y0, num, kicker, head, deck, src))
+    # second row, compact
+    y1 = lead_bottom + 10
+    d.line([mx, y1 - 4, W - mx, y1 - 4], fill=LIGHT, width=1)
+    row2_bottom = y1
+    for i in range(3, 6):
+        x = mx + (i - 3) * (col_w + 14)
+        if i > 3:
+            d.line([x - 8, y1 - 6, x - 8, y1 + 100], fill=LIGHT, width=1)
+        num, kicker, head, deck, src = LEADS[i]
+        row2_bottom = max(row2_bottom,
+                          draw_lead(x, y1, num, kicker, head, deck, src,
+                                    head_size=16, deck_size=10,
+                                    num_size=32, head_lead=19,
+                                    deck_lead=12.5, top_gap=40))
+    lead_bottom = row2_bottom
 
     # ---- by the numbers
     y = lead_bottom + 12
@@ -289,20 +342,20 @@ def build():
     bw = (W - 2 * mx - 4 * 10) // 5
     for i, (num, label) in enumerate(NUMBERS):
         x = mx + i * (bw + 10)
-        d.rectangle([x, y, x + bw, y + 54], outline=LIGHT, width=1)
+        d.rectangle([x, y, x + bw, y + 46], outline=LIGHT, width=1)
         nf = font(SERIF_B, 22)
         nw = d.textlength(num, font=nf)
         d.text((x + (bw - nw) / 2, y + 3), num, font=nf, fill=RED)
-        draw_wrapped(d, x + 8, y + 29, label, font(SANS, 9), bw - 16,
+        draw_wrapped(d, x + 8, y + 26, label, font(SANS, 9), bw - 16,
                      fill=GREY, leading=10)
-    y += 62
+    y += 54
 
     # ---- world map + legend
     d.line([mx, y, W - mx, y], fill=INK, width=1)
     y += 8
     d.text((mx, y), "WHERE IT HAPPENED", font=font(SANS_B, 11), fill=RED)
     map_x0, map_y0 = mx, y + 18
-    map_w, map_h = 560, 182
+    map_w, map_h = 560, 120
     map_x1, map_y1 = map_x0 + map_w, map_y0 + map_h
     d.rectangle([map_x0, map_y0, map_x1, map_y1], outline=LIGHT, width=1)
 
@@ -326,6 +379,11 @@ def build():
     for name, lon, lat, num in PLACES:
         px, py = lonlat_to_xy(lon, lat)
         if num:
+            dx, dy = MARKER_OFFSETS.get(name, (0, 0))
+            if dx or dy:
+                d.line([px, py, px + dx, py + dy], fill=GREY, width=1)
+                d.ellipse([px - 2, py - 2, px + 2, py + 2], fill=RED)
+                px, py = px + dx, py + dy
             d.ellipse([px - 8, py - 8, px + 8, py + 8], fill=RED)
             tf2 = font(SANS_B, 10)
             tw = d.textlength(num, font=tf2)
@@ -345,10 +403,8 @@ def build():
             d.text((lx - 2 + (15 - tw) / 2, ly), mark, font=tf2,
                    fill=(255, 255, 255))
         d.text((lx + 20, ly + 1), text, font=font(SANS, 12), fill=INK)
-        ly += 20
-    d.text((lx, ly + 4), "Dots mark the places behind",
-           font=font(SANS_I, 11), fill=GREY)
-    d.text((lx, ly + 19), "today\u2019s leads and regions below.",
+        ly += 18
+    d.text((lx, ly + 4), "Dots mark the places behind today's leads.",
            font=font(SANS_I, 11), fill=GREY)
 
     # ---- story index, three columns
@@ -356,8 +412,8 @@ def build():
     print("leads bottom:", lead_bottom, "map_y1:", map_y1, "index start:", y)
     d.line([mx, y, W - mx, y], fill=INK, width=1)
     y += 8
-    cols = [[SECTIONS[0], SECTIONS[1]], [SECTIONS[2], SECTIONS[3]],
-            [SECTIONS[4], SECTIONS[5]]]
+    cols = [[SECTIONS[0], SECTIONS[1]], [SECTIONS[2], SECTIONS[5]],
+            [SECTIONS[3], SECTIONS[4]]]
     col_w = (W - 2 * mx - 28) // 3
     bottom = y
     for i, col_sections in enumerate(cols):
@@ -366,12 +422,12 @@ def build():
         for title, stories in col_sections:
             d.text((x, cy), title, font=font(SANS_B, 12), fill=RED)
             d.line([x, cy + 16, x + col_w, cy + 16], fill=LIGHT, width=1)
-            cy += 20
+            cy += 19
             for lead, rest in stories:
                 cy = draw_wrapped(d, x, cy, lead + rest, font(SANS, 11),
-                                  col_w, leading=12, bold_lead=lead)
-                cy += 2
-            cy += 3
+                                  col_w, leading=11.5, bold_lead=lead)
+                cy += 1
+            cy += 2
         print("column", i, "bottom:", cy)
         bottom = max(bottom, cy)
 
@@ -387,7 +443,7 @@ def build():
     ff = font(SANS, 10)
     d.text(((W - d.textlength(foot, font=ff)) / 2, fy + 7), foot,
            font=ff, fill=GREY)
-    foot2 = "SOURCES: REUTERS  \u2022  KCNA  \u2022  KYIV CITY ADMINISTRATION  \u2022  RBI  \u2022  UKMTO  \u2022  IMO  \u2022  AFP"
+    foot2 = "SOURCES: REUTERS  \u2022  KCNA  \u2022  CNN  \u2022  USA TODAY  \u2022  YONHAP  \u2022  KYIV CITY ADMINISTRATION  \u2022  RBI  \u2022  UKMTO  \u2022  IMO  \u2022  AFP"
     ff2 = font(SANS_B, 9)
     d.text(((W - d.textlength(foot2, font=ff2)) / 2, fy + 22), foot2,
            font=ff2, fill=GREY)
