@@ -12,7 +12,7 @@ one image that sums up the world's news of Friday 4 December 2026.
 
 A one-page newspaper front page for the day:
 
-- **Masthead** — "THE WORLD", Friday, 4 December 2026, 33 stories from 6 continents.
+- **Masthead** — "THE WORLD", Friday, 4 December 2026, 32 stories from 6 continents.
 - **Thirteen illustrated stories** — three big leads, each with its own
   flat illustration, verification badge and why-it-matters line: Kyiv's
   day of mourning after the 2–3 December strikes (CONFIRMED); the Papua
@@ -34,7 +34,7 @@ A one-page newspaper front page for the day:
 - **Where it happened** — a world locator map with filled continents
   and the thirteen card places marked, plus a HOW SURE legend explaining
   the badges.
-- **The index** — 20 more stories grouped by region: Europe, Middle
+- **The index** — 19 more stories grouped by region: Europe, Middle
   East, Asia–Pacific, Americas, Africa, Markets & Sport. Every story was
   verified against reporting first published on 4 December 2026 (or
   dated as shown in the image); claims are attributed, never presented

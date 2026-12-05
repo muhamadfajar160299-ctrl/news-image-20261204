@@ -5,8 +5,8 @@ v3: follows the winning format of the live top 3 (Hale Resonator,
 mals620, bjh33396fan-hash) -- 3 big illustrated leads + 10 small
 illustrated cards (13 illustrated scenes), a UTC timeline strip, a
 6-number strip, a filled-continent locator map with numbered pins, a
-20-story index, a HOW SURE legend and an expanded DATE CHECK footer.
-33 stories in total. Every story was verified against reporting first
+19-story index, a HOW SURE legend and an expanded DATE CHECK footer.
+32 stories in total. Every story was verified against reporting first
 published on 4 December 2026 (or dated as shown); claims are
 attributed, never presented as confirmed fact.
 Run: python3 generate.py -> entry.png.
@@ -196,13 +196,13 @@ PINS = [
     ("Sarov", 43.3, 54.9, "10", 12, -4),
     ("Manila", 121.0, 14.6, "11", 0, 8),
     ("Rome", 12.5, 41.9, "12", -12, -8),
-    ("Seoul", 127.0, 37.5, "13", 14, -4),
+    ("Seoul", 127.0, 37.5, "13", 6, -10),
 ]
 
 MAP_LEGEND = ("1 Kyiv \u00b7 2 Wamena \u00b7 3 Hormuz \u00b7 4 Mahdia \u00b7 "
               "5 New Delhi \u00b7 6 Sydney \u00b7 7 Pyongyang \u00b7 "
-              "8 Washington \u00b7 9 Seoul \u00b7 10 Sarov \u00b7 "
-              "11 Manila \u00b7 12 Rome \u00b7 13 Seoul")
+              "8 Washington \u00b7 9 Seoul (KOSPI) \u00b7 10 Sarov \u00b7 "
+              "11 Manila \u00b7 12 Rome \u00b7 13 Seoul (Yoon)")
 
 
 # ------------------------------------------------------- lead illustrations
@@ -627,7 +627,7 @@ TIMELINE = ("01:04  SAUDI INTERCEPTS HOUTHI MISSILE   \u00b7   04:30  RBI "
             "14:00  CHESS GAME 9 DRAWN   \u00b7   20:05  TSMC +$100BN US "
             "INVESTMENT")
 
-# (section, [(bold lead, rest), ...]) -- 20 stories, one line each.
+# (section, [(bold lead, rest), ...]) -- 19 stories, one line each.
 INDEX_COLS = [
     [("EUROPE", [
         ("Zelenskyy seeks interceptors \u2014 ", "presses allies."),
@@ -651,7 +651,6 @@ INDEX_COLS = [
      ]),
      ("AMERICAS", [
         ("Senate passes Epstein bill \u2014 ", "unanimous vote."),
-        ("Huang grilled on China chips \u2014 ", "Senate probe."),
         ("Bolton gets 6 months \u2014 ", "jailed, fined $2.25m."),
         ("Layoffs at a four-year high \u2014 ", "most since 2022."),
         ("Democrats flip a House seat \u2014 ", "Johnson wins."),
@@ -687,7 +686,7 @@ def build():
     y = 26
     tracked(d, W // 2, y, "THE WORLD IN ONE DAY", font(SANS_B, 11), RED,
             spacing=3)
-    corner = "33 STORIES \u00b7 6 CONTINENTS \u00b7 TIMES UTC"
+    corner = "32 STORIES \u00b7 6 CONTINENTS \u00b7 TIMES UTC"
     cf = font(SANS_B, 10)
     d.text((W - mx - d.textlength(corner, font=cf), y + 1), corner,
            font=cf, fill=RED)
