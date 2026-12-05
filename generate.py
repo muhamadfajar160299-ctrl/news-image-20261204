@@ -852,6 +852,7 @@ def build():
             for lead, rest in stories:
                 cy = put_text(d, x, cy, lead + rest, font(SANS, 10),
                               idx_w, leading=11.5, bold_lead=lead)
+                d.line([(x, cy + 2), (x + idx_w, cy + 2)], fill=INK, width=1)
             cy += 2
         print("index column", i, "bottom:", cy)
         bottom = max(bottom, cy)
