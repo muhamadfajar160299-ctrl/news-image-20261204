@@ -12,22 +12,29 @@ one image that sums up the world's news of Friday 4 December 2026.
 
 A one-page newspaper front page for the day:
 
-- **Masthead** — "THE WORLD", Friday, 4 December 2026, 30 stories from 6 continents.
-- **Six lead stories, each illustrated** — Kyiv's day of mourning after
-  the 2–3 December strikes (CONFIRMED); the Papua unrest toll rising to
-  62 (REPORTED); Iran's Revolutionary Guards claiming three tankers hit
-  mines in the Strait of Hormuz (CLAIM, unconfirmed — no ship was named
-  and Reuters could not verify it); 23 dead as a migrant boat sinks off
-  Tunisia (CONFIRMED); India's surprise 50bp rate cut to 6.00%
-  (OFFICIAL); Sydney sweltering at 41.7°C (CONFIRMED). Every lead card
-  carries its verification badge and a why-it-matters line.
+- **Masthead** — "THE WORLD", Friday, 4 December 2026, 33 stories from 6 continents.
+- **Thirteen illustrated stories** — three big leads, each with its own
+  flat illustration, verification badge and why-it-matters line: Kyiv's
+  day of mourning after the 2–3 December strikes (CONFIRMED); the Papua
+  unrest toll rising to 62 (REPORTED); 23 dead as a migrant boat sinks
+  off Tunisia (CONFIRMED). Ten more illustrated cards: Iran's
+  Revolutionary Guards claiming three tankers hit mines in the Strait of
+  Hormuz (CLAIM, unconfirmed — no ship was named); India's surprise
+  50bp rate cut to 6.00% (OFFICIAL); Sydney sweltering at 41.7°C
+  (CONFIRMED); Kim coming home by train (OFFICIAL); US payrolls falling
+  6,000 (OFFICIAL); the AI rout with KOSPI down 5.0% (CONFIRMED); the
+  Sarov blast killing 5 (REPORTED); Duterte taking the stand
+  (CONFIRMED); Italy stopping for 24 hours (CONFIRMED); Yoon's term cut
+  to 23 years (OFFICIAL).
 - **The day in numbers** — 62 killed in Papua, 23 drowned off Tunisia,
   India's repo rate at 6.00%, −6,000 US payrolls against 90,000
-  expected, 41.7°C in Sydney.
+  expected, KOSPI down 5.0% in the AI rout, 41.7°C in Sydney.
+- **Timeline (UTC)** — the day's five timed moments, from the 01:04
+  Saudi intercept to the 20:05 TSMC announcement.
 - **Where it happened** — a world locator map with filled continents
-  and the six lead-story places marked, plus a HOW SURE legend explaining
+  and the thirteen card places marked, plus a HOW SURE legend explaining
   the badges.
-- **The index** — 24 more stories grouped by region: Europe, Middle
+- **The index** — 20 more stories grouped by region: Europe, Middle
   East, Asia–Pacific, Americas, Africa, Markets & Sport. Every story was
   verified against reporting first published on 4 December 2026 (or
   dated as shown in the image); claims are attributed, never presented
