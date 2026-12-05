@@ -12,21 +12,27 @@ one image that sums up the world's news of Friday 4 December 2026.
 
 A one-page newspaper front page for the day:
 
-- **Masthead** — "THE WORLD", Friday, 4 December 2026, 33 stories from 6 continents.
-- **Three lead stories** — Kyiv's day of mourning after the 2–3 December
-  strikes; Iran's Revolutionary Guards claiming a tanker hit a mine in the
-  Strait of Hormuz (labelled CLAIM, unconfirmed — no ship was named and the
-  US denies any strike); Kim Jong Un returning to Pyongyang after his first
-  state visit to China.
-- **The day in numbers** — 13 killed in Kyiv, 150+ commercial vessels
-  attacked in the Middle East in 2026, India's repo rate at 6.00%, ~90K US
-  payrolls expected, 5 IRGC mine-strike claims in a week.
-- **Where it happened** — a dotted world locator map with the lead-story
-  places marked.
-- **The index** — 30 more stories grouped by region: Europe, Middle East,
-  Asia–Pacific, Americas, Africa, Markets & Sport. Every story was verified
-  against reporting first published on 4 December 2026 (or dated as shown
-  in the image); claims are attributed, never presented as confirmed fact.
+- **Masthead** — "THE WORLD", Friday, 4 December 2026, 30 stories from 6 continents.
+- **Six lead stories, each illustrated** — Kyiv's day of mourning after
+  the 2–3 December strikes (CONFIRMED); the Papua unrest toll rising to
+  62 (REPORTED); Iran's Revolutionary Guards claiming three tankers hit
+  mines in the Strait of Hormuz (CLAIM, unconfirmed — no ship was named
+  and Reuters could not verify it); 23 dead as a migrant boat sinks off
+  Tunisia (CONFIRMED); India's surprise 50bp rate cut to 6.00%
+  (OFFICIAL); Sydney sweltering at 41.7°C (CONFIRMED). Every lead card
+  carries its verification badge and a why-it-matters line.
+- **The day in numbers** — 62 killed in Papua, 23 drowned off Tunisia,
+  India's repo rate at 6.00%, −6,000 US payrolls against 90,000
+  expected, 41.7°C in Sydney.
+- **Where it happened** — a world locator map with filled continents
+  and the six lead-story places marked, plus a HOW SURE legend explaining
+  the badges.
+- **The index** — 24 more stories grouped by region: Europe, Middle
+  East, Asia–Pacific, Americas, Africa, Markets & Sport. Every story was
+  verified against reporting first published on 4 December 2026 (or
+  dated as shown in the image); claims are attributed, never presented
+  as confirmed fact. A DATE CHECK footer lists what was left out because
+  it was not 4 December.
 
 ## How it is built
 
